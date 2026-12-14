@@ -110,7 +110,10 @@ private theorem descent_iff {n : ℕ} (π : Equiv.Perm (Fin n)) (k : ℕ) :
   · rintro ⟨a, b, ha, hb, hπ⟩
     have hbnd := b.isLt
     have hk : 0 < k ∧ k < n := ⟨by omega, by omega⟩
-    have hleft : (⟨k - 1, by omega⟩ : Fin n) = a := Fin.ext (by omega)
+    have hleft : (⟨k - 1, lt_of_le_of_lt (Nat.sub_le k 1) hk.2⟩ : Fin n) = a := by
+      apply Fin.ext
+      change k - 1 = a.val
+      omega
     have hright : (⟨k, hk.2⟩ : Fin n) = b := Fin.ext hb.symm
     exact ⟨hk, by simpa only [hleft, hright] using hπ⟩
   · rintro ⟨hk, hπ⟩

@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3999a97a140c8b7a6553a3df3fadda2bd8eadb6b70295147f965ee20002c578f",
-      "source": {
-        "revision": "9d478e303d859c96f9547fdee6a5ce1f703a5b13",
-        "path": "README.md",
-        "sha256": "be650fc2c5e820bb06fc254f9cb0e843437c371047c402322f8854964ca2d742",
-        "authors": [
-          "Bruce E. Sagan",
-          "Sheila Sundaram"
-        ],
-        "locator": "Section Two, printed page nine and PDF page nine, Question Two dot Five and the paragraph immediately before it. The divisible partition order and the adjoined bottom are defined on printed pages two and three.",
-        "prior_credit": "Sagan and Sundaram posed the question in the cited arXiv version. The fixed Trureturing Lean proof establishes both implications through the partition and permutation recurrences."
-      },
       "reading": {
         "en": {
           "statement": "Fix a positive integer $d$. For each positive integer $m$, let $o_m$ and $u_m$ be the Möbius numbers from bottom to top of the ordered and unordered $d$-divisible partition posets of $[dm]=\\{1,\\ldots,dm\\}$. Each block is nonempty and its size is divisible by $d$. Ordered coarsening merges adjacent blocks, and unordered coarsening merges arbitrary blocks. Adjoin a fresh bottom to each poset.\n\nFor a permutation $\\pi$ of $[n]$, let $\\operatorname{Des}(\\pi)=\\{i:1\\le i<n,\\ \\pi_i>\\pi_{i+1}\\}$. Let $A_m$ and $B_m$ count permutations of $[dm]$ and $[dm-1]$, respectively, whose descent set is exactly $\\{dj:1\\le j<m\\}$.\n\nShow that the two formula families imply each other for the same fixed $d$.\n$$\n\\bigl(\\forall m\\ge 1,\\ o_m=(-1)^m A_m\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall m\\ge 1,\\ u_m=(-1)^m B_m\\bigr).\n$$",
@@ -36,7 +23,44 @@
           "title": "Sagan 与 Sundaram 关于可整除分拆莫比乌斯公式的问题 2.5",
           "value": "本题明确刻画固定块大小下，完整的有序莫比乌斯公式族与完整的无序莫比乌斯公式族能否互相推出。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "m=1 时两类偏序各由新底与单块顶元组成，两类排列皆有唯一升序排列。短排列可为空。d=1、m>1 时无序莫比乌斯数因旧底为零，短排列因最后一个规定下降位置越界也计零。有序的零大小约定为空后缀提供单位值一。",
+        "correspondence": {
+          "conclusion": "固定稿用带符号的有序公式族与无序公式族之间的 ↔ 作肯定回答，覆盖每个方向。两种语言登记的显示公式逐字符相同，并且与冻结目标的变量绑定一致。",
+          "correspondence": "有序累积链和无序块族分别恢复两种偏序的真实元素，布尔格与普通分拆格的上区间给出准确权重。Fin 上保序重标号保持下降位置，整数转换保持计数和符号。",
+          "definitions": "论文第 1 至 3 页给出分拆、整除性、细化、相邻合并与新底。冻结目标用真前缀并集链和无序块族表示分拆，以各粗化上区间的莫比乌斯值求增广全偏序的数，再用有限排列的精确下降集筛选计数。",
+          "hypotheses": "共享的 d 在外层为任意正整数，两侧各在本侧遍历所有正 m。d,m 正性也保证分拆载体非空，并使短排列长度的自然数减法等于所需整数差。",
+          "reviewer": "site-review-ZpSm8WOQHzOoO7uKsHVqENtytLpRqnkjf7KrzXj5Pvo",
+          "scope": "范围是 Question 2.5 整题的两向推导。定理 2.4(b) 及式 (6)、(7) 用来辨认有序公式与符号，Stanley 的无序结果用来辨认另一侧。Question 2.5 后转向拓扑与可壳性的一段在题目范围之外。",
+          "source_statement": "核对 arXiv:2506.23355v3 的 PDF 第 9 页与印刷第 9 页 Question 2.5 及紧前一段。原文用相同下降集连接长度 dm 与 dm−1 的排列，并询问这两条带符号莫比乌斯结果能否互相推导。"
+        },
+        "dependencies": "冻结目标仅导入 Mathlib，靠有限集、有限排列、整数幂与自然数阶乘表示四个量。固定上游 SaganSundaram.question_2_5_exact 的源码另依赖前缀编码、载体重标号与排列切分。本席核对数学适用性和固定主声明，冻结独立定义的 Lean 传递证明尚未核验。",
+        "domains": "参数与位置用自然数表示，分拆和排列用有限载体表示，莫比乌斯数及乘入符号后的计数取整数。对任意给定的正 d，正下标 m 的公式分别形成两边的全称命题。",
+        "evidence": {
+          "audit_sha256": "0b06e9eb4ea49115fd71fd75ecc1777420546fa7d815318807e0f674343e6f52",
+          "owner_pull_request": 1,
+          "proposal_sha256": "77150daa363a6d6304593d835b04ec6153a03560eb50039abe753bb0262f3186"
+        },
+        "nonvacuity": "所有正参数都有单块顶元。长排列可将各段内部升序、段间标号从大到小排列以实现精确下降集。d≥2 时短排列同样可用长度为 d 的各段与最后长度 d−1 的段构造。d=2、m=2 时有序与无序值分别为 5 和 2。",
+        "preparer": "site-publication-9d478e303d859c96f9547fdee6a5ce1f703a5b13",
+        "reviewer": "site-review-ZpSm8WOQHzOoO7uKsHVqENtytLpRqnkjf7KrzXj5Pvo",
+        "source_sha256": "be650fc2c5e820bb06fc254f9cb0e843437c371047c402322f8854964ca2d742",
+        "target_digest": "3999a97a140c8b7a6553a3df3fadda2bd8eadb6b70295147f965ee20002c578f"
+      },
+      "source": {
+        "authors": [
+          "Bruce E. Sagan",
+          "Sheila Sundaram"
+        ],
+        "locator": "Section Two, printed page nine and PDF page nine, Question Two dot Five and the paragraph immediately before it. The divisible partition order and the adjoined bottom are defined on printed pages two and three.",
+        "path": "README.md",
+        "prior_credit": "Sagan and Sundaram posed the question in the cited arXiv version. The fixed Trureturing Lean proof establishes both implications through the partition and permutation recurrences.",
+        "revision": "9d478e303d859c96f9547fdee6a5ce1f703a5b13",
+        "sha256": "be650fc2c5e820bb06fc254f9cb0e843437c371047c402322f8854964ca2d742"
+      },
+      "state": "ready",
+      "target_digest": "3999a97a140c8b7a6553a3df3fadda2bd8eadb6b70295147f965ee20002c578f"
     }
   }
 }
